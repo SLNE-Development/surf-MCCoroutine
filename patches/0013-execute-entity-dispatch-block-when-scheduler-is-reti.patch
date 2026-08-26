@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: twisti-dev <76837088+twisti-dev@users.noreply.github.com>
+Date: Wed, 26 Aug 2026 14:01:44 +0200
+Subject: [PATCH] execute entity dispatch block when scheduler is retired
+
+
+diff --git a/mccoroutine-folia-core/src/main/java/com/github/shynixn/mccoroutine/folia/dispatcher/EntityDispatcher.kt b/mccoroutine-folia-core/src/main/java/com/github/shynixn/mccoroutine/folia/dispatcher/EntityDispatcher.kt
+index 1837c538a0a5daf46be03227982de424abfa234f..b1a0a870075f976a50c9ce730578fcc3b1044f9b 100644
+--- a/mccoroutine-folia-core/src/main/java/com/github/shynixn/mccoroutine/folia/dispatcher/EntityDispatcher.kt
++++ b/mccoroutine-folia-core/src/main/java/com/github/shynixn/mccoroutine/folia/dispatcher/EntityDispatcher.kt
+@@ -30,5 +30,6 @@ internal open class EntityDispatcher(
+         }, {
+             block.run()
+         })
++            .also { if (it == null) block.run() } // surf - always execute even if scheduler is retired
+     }
+ }
